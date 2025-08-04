@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<settings enableScaling="true" />
+
+	<!-- Enhanced Background Cover with Animation -->
+	<element type="BackgroundAlbumCover" brightness="0.08" refreshInterval="EndOfTrack" blur="8"/>
+
+	<!-- Gradient Overlay for Better Contrast -->
+	<element type="Block" x="0" y="0" width="100%" height="100%" bg="0,0,0,30" />
+
+	<!-- Left panel -->
+	<!-- Main Album Cover -->
+	<element type="AlbumCover" x="80" y="80" width="-20" height="-40" min="50" max="800" opacity="0.9"/>
+	
+	<!-- Floating Album Cover -->
+	<element name="#Cover" type="AlbumCover" xAnchor="Panel.32" x="0" yAnchor="Panel.11" y="0" 
+	         align="Top.Right" widthDock="Panel.Height.55" width="0" heightDock="Panel.Height.55" 
+	         height="0" brightness="1.0" opacity="1.0"/>
+
+	<element name="#artwork_text_1" type="Field" id="Title" xAnchor="#Cover.Left" x="0" 
+	         yAnchor="#Cover.Bottom" y="13" widthDock="x:#Cover.Right" width="0" align="Bottom" 
+	         font="Inter" style="Bold" size="18" fg="255,255,255" opacity="1.0"/>
+	
+	<!-- Artist Name -->
+	<element name="#artwork_text_2" type="Field" id="Artist" xAnchor="#Cover.Left" x="0" 
+	         yAnchor="#artwork_text_1.Bottom" y="5" widthDock="x:#Cover.Right" width="0" 
+	         font="Inter" style="Medium" size="12" fg="220,220,220" opacity="0.95"/>
+	
+	<!-- Album and Year Info -->
+	<element name="#artwork_text_3" type="Field" xAnchor="#Cover.Left" x="0"  
+	         yAnchor="#artwork_text_2.Bottom" y="0" widthDock="x:#Cover.Right" width="0" 
+	         align="left" font="Inter" size="12" fg="180,180,180" height="40" opacity="0.9">
+		<child id="Album"/>
+		<child>   </child>
+		<child id="Year(YYYY)"/>	
+    </element>
+ 
+	<!-- Right panel with Better Lyrics Display -->
+	<autoHide name="#RightSidebarLyrics" type="Block" xAnchor="Panel.50" x="0" 
+			yAnchor="#Cover.Top" y="0" widthDock="x:Panel.90" heightDock="y:#artwork_text_3.Bottom" 
+			width="0" height="10" bg="0,0,0,0" fg="190,190,190" fg2="255,255,255" 
+			allowPinning="false" autoOpenLyrics="true">
+		
+		<!-- Current Lyrics -->
+		<element type="Lyrics"
+				xAnchor="#RightSidebarLyrics.Left" x="0"
+				yAnchor="#RightSidebarLyrics.Top" y="0"
+				heightDock="y:#RightSidebarLyrics.Bottom" widthDock="X:#RightSidebarLyrics.Right"
+				width="0" height="0"
+				
+				rowPadding="28" font="Inter" textAlign="Left" style="Bold" size="16" 
+				fg=".1, 100,100,100" fg2="255,255,255" mouseOverFg="255,255,100"
+				align="Center" lineSpacing="1.2" highlightCurrent="true"
+				opacity="1.0" multiLine="true"/>
+	</autoHide>
+
+	<element name="#TopAccent" type="Block" x="0" y="0" width="100%" height="2" 
+	         bg="255,255,255,60" opacity="0.4"/>
+	         
+	<element name="#BottomAccent" type="Block" x="0" yAnchor="Panel.Bottom" y="0" 
+	         width="100%" height="2" bg="255,255,255,60" opacity="0.4"/>
+</root>
